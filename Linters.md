@@ -63,3 +63,26 @@
   ],
 }
 ```
+
+### [markdownlint](https://github.com/igorshubovych/markdownlint-cli)
+
+``` jsonc
+"markdownlint": {
+  "command": "markdownlint",
+  "isStderr": true,
+  "debounce": 100,
+  "args": [ "--stdin", "2>&1" ],
+  "offsetLine": 0,
+  "offsetColumn": 0,
+  "sourceName": "markdownlint",
+  "formatLines": 1,
+  "formatPattern": [
+    "^.*?:\\s+(\\d+):\\s+(.*)$",
+    {
+      "line": 1,
+      "column": -1,
+      "message": 2
+    }
+  ]
+}
+```
