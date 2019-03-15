@@ -1,0 +1,65 @@
+### [write-good](https://github.com/btford/write-good)
+
+``` jsonc
+"write-good": {
+  "command": "write-good",
+  "debounce": 100,
+  "args": [ "--text='%text'" ],
+  "offsetLine": 0,
+  "offsetColumn": 1,
+  "sourceName": "write-good",
+  "formatLines": 1,
+  "formatPattern": [
+    "(.*)\\s+on\\s+line\\s+(\\d+)\\s+at\\s+column\\s+(\\d+)\\s*$",
+    {
+      "line": 2,
+      "column": 3,
+      "message": 1
+    }
+  ]
+}
+```
+
+### [vint](https://github.com/Kuniwak/vint)
+
+``` jsonc
+"vint": {
+  "command": "vint",
+  "debounce": 100,
+  "args": [ "--enable-neovim", "-"],
+  "offsetLine": 0,
+  "offsetColumn": 0,
+  "sourceName": "vint",
+  "formatLines": 1,
+  "formatPattern": [
+    "[^:]+:(\\d+):(\\d+):\\s*(.*$)",
+    {
+      "line": 1,
+      "column": 2,
+      "message": 3
+    }
+  ]
+}
+```
+
+### [languagetool](https://github.com/languagetool-org/languagetool)
+
+``` jsonc
+"languagetool": {
+  "command": "languagetool",
+  "debounce": 200,
+  "args": ["-"],
+  "offsetLine": 0,
+  "offsetColumn": 0,
+  "sourceName": "languagetool",
+  "formatLines": 2,
+  "formatPattern": [
+    "^\\d+?\\.\\)\\s+Line\\s+(\\d+),\\s+column\\s+(\\d+),\\s+([^\\n]+)\nMessage:\\s+(.*)$",
+    {
+      "line": 1,
+      "column": 2,
+      "message": [4, 3]
+    }
+  ],
+}
+```
