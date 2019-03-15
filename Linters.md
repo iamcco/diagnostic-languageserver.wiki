@@ -71,7 +71,7 @@
   "command": "markdownlint",
   "isStderr": true,
   "debounce": 100,
-  "args": [ "--stdin", "2>&1" ],
+  "args": [ "--stdin" ],
   "offsetLine": 0,
   "offsetColumn": 0,
   "sourceName": "markdownlint",
