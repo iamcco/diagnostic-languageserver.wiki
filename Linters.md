@@ -1,3 +1,32 @@
+### [eslint](https://github.com/eslint/eslint)
+
+``` jsonc
+"eslint": {
+  "command": "./node_modules/.bin/eslint",   // this will find local eslint first, if local eslint not found, it will use global eslint
+  "rootPatterns": [".git"],
+  "debounce": 100,
+  "args": [ "--stdin", "--no-color" ],
+  "offsetLine": 0,
+  "offsetColumn": 0,
+  "sourceName": "eslint",
+  "formatLines": 1,
+  "formatPattern": [
+    "^\\s*(\\d+):(\\d+)\\s+([^ ]+)\\s+(.*?)\\s+([^ ]+)$",
+    {
+      "line": 1,
+      "column": 2,
+      "message": [4, " [", 5, "]" ],
+      "security": 3
+    }
+  ],
+  "securities": {
+    "error": "error",
+    "warning": "warning"
+  }
+}
+```
+
+
 ### [shellcheck](https://github.com/koalaman/shellcheck)
 
 ``` jsonc
