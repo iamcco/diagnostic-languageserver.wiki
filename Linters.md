@@ -143,3 +143,32 @@
   ]
 }
 ```
+
+### [PHP_CodeSniffer](https://github.com/squizlabs/PHP_CodeSniffer)
+
+```jsonc
+ "phpcs": {
+    "command": "./vendor/bin/phpcs",
+    "debounce": 100,
+    "rootPatterns": [ "composer.json", "composer.lock", "vendor", ".git" ],
+    "args": [ "--standard=PSR2", "--report=emacs", "-s", "-" ],
+    "offsetLine": 0,
+    "offsetColumn": 0,
+    "sourceName": "phpcs",
+    "formatLines": 1,
+    "formatPattern": [
+      "^.*:(\\d+):(\\d+):\\s+(.*)\\s+-\\s+(.*)$",
+      {
+        "line": 1,
+        "column": 2,
+        "message": 4,
+        "security": 3
+      }
+    ],
+    "securities": {
+      "error": "error",
+      "warning": "warning"
+    }
+  }
+}
+```
