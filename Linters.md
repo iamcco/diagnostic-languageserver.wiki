@@ -212,7 +212,7 @@
 > you can use both `['mix_credo', 'mix_credo_complie']` for filetype.
 
 ``` jsonc
-"mix_credo_complie": {
+"mix_credo_compile": {
   "command": "mix",
   "debounce": 100,
   "rootPatterns": ["mix.exs"],
