@@ -1,0 +1,17 @@
+### [mix credo](https://github.com/rrrene/credo)
+
+``` jsonc
+"mix_format": {
+  "command": "mix",
+  "args": ["format", "-"],
+}
+```
+
+### [dart](https://github.com/dart-lang/sdk)
+
+``` jsonc
+"dartfmt": { 
+    "command": "dartfmt", 
+    "args": [ "--fix" ]
+ }
+```
