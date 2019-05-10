@@ -203,3 +203,33 @@
   }
 }
 ```
+
+
+### [mix credo](https://github.com/rrrene/credo)
+
+> this only works when file on save.
+
+``` jsonc
+"mix_credo_complie": {
+  "command": "mix",
+  "debounce": 100,
+  "rootPatterns": ["mix.exs"],
+  "args": ["credo", "suggest", "--format", "flycheck", "--read-from-stdin"],
+  "offsetLine": -1,
+  "offsetColumn": 0,
+  "sourceName": "mix_credo",
+  "formatLines": 1,
+  "formatPattern": [
+    "^([^ ]+)\\s+\\(([^)]+)\\)\\s+([^ ]+?):([0-9]+):\\s+(.*)$",
+    {
+    "line": -1,
+    "column": -1,
+    "message": ["[", 2, "]: ", 3, ": ", 5],
+    "security": 1
+    }
+  ],
+  "securities": {
+    "**": "error"
+  }
+}
+```
