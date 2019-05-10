@@ -207,7 +207,9 @@
 
 ### [mix credo](https://github.com/rrrene/credo)
 
+> compile error.
 > this only works when file on save.
+> you can use both `['mix_credo', 'mix_credo_complie']` for filetype.
 
 ``` jsonc
 "mix_credo_complie": {
