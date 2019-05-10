@@ -172,3 +172,34 @@
   }
 }
 ```
+
+### [mix credo](https://github.com/rrrene/credo)
+
+```jsonc
+"mix_credo": {
+  "command": "mix",
+  "debounce": 100,
+  "rootPatterns": ["mix.exs"],
+  "args": ["credo", "suggest", "--format", "flycheck", "--read-from-stdin"],
+  "offsetLine": 0,
+  "offsetColumn": 0,
+  "sourceName": "mix_credo",
+  "formatLines": 1,
+  "formatPattern": [
+    "^[^ ]+?:([0-9]+)(:([0-9]+))?:\\s+([^ ]+):\\s+(.*)$",
+    {
+    "line": 1,
+    "column": 3,
+    "message": 5,
+    "security": 4
+    }
+  ],
+  "securities": {
+    "E": "error",
+    "W": "warning",
+    "D": "info",
+    "R": "info",
+    "F": "info"
+  }
+}
+```
