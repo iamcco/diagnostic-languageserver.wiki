@@ -234,3 +234,20 @@
   }
 }
 ```
+
+### [lslint](https://github.com/Makopo/lslint)
+
+```jsonc
+"lslint": {
+  "command": "lslint",
+  "isStdout": false,
+  "isStderr": true,
+  "debounce": 100,
+  "formatPattern": [
+    "^(.+):: \\( *(\\d+), *(\\d+)\\): (.+)$",
+    { "column": 3, "line": 2, "message": [4], "security": 1 }
+  ],
+  "securities": { "ERROR": "error", "WARN": "warning" },
+  "sourceName": "lslint"
+}
+```
