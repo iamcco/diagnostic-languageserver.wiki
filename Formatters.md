@@ -15,3 +15,15 @@
     "args": [ "--fix" ]
  }
 ```
+
+### [standard](https://github.com/standard/standard)
+
+``` jsonc
+"standard": {
+  "command": "./node_modules/.bin/standard",
+  "args": ["--stdin", "--fix"],
+  "rootPatterns": [".git"],
+  "isStderr": true,
+  "isStdout": false
+}
+```
