@@ -251,3 +251,33 @@
   "sourceName": "lslint"
 }
 ```
+
+### [stylelint](https://github.com/stylelint/stylelint)
+
+``` jsonc
+"stylelint": {
+  "command": "./node_modules/.bin/stylelint",
+  "rootPatterns": [".git"],
+  "debounce": 100,
+  "args": ["-f", "compact"],
+  "offsetLine": 0,
+  "offsetColumn": 0,
+  "sourceName": "stylelint",
+  "isStderr": false,
+  "isStdout": true,
+  "formatLines": 1,
+  "formatPattern": [
+    "^[^:]+:\\D+(\\d+)\\D+(\\d+)\\W+(\\w+)\\s-\\s(.*)$",
+    {
+      "line": 1,
+      "column": 2,
+      "message": 4,
+      "security": 3
+    }
+  ],
+  "securities": {
+    "error": "error",
+    "warning": "warning"
+  }
+}
+```
