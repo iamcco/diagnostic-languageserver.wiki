@@ -281,3 +281,28 @@
   }
 }
 ```
+
+### [standard](https://github.com/standard/standard)
+
+``` jsonc
+"standard": {
+  "command": "./node_modules/.bin/standard",
+  "isStderr": false,
+  "isStdout": true,
+  "args": ["--stdin", "--verbose"],
+  "rootPatterns": [".git"],
+  "debounce": 100,
+  "offsetLine": 0,
+  "offsetColumn": 0,
+  "sourceName": "standard",
+  "formatLines": 1,
+  "formatPattern": [
+    "^\\s*<\\w+>:(\\d+):(\\d+):\\s+(.*)$",
+    {
+      "line": 1,
+      "column": 2,
+      "message": 3
+    }
+  ]
+}
+```
