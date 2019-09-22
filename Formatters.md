@@ -27,3 +27,15 @@
   "isStdout": true
 }
 ```
+
+### [stylelint](https://github.com/stylelint/stylelint)
+
+``` jsonc
+"stylelint": {
+  "command": "./node_modules/.bin/stylelint",
+  "args": ["--fix"],
+  "rootPatterns": [".git"],
+  "isStderr": false,
+  "isStdout": true
+}
+```
