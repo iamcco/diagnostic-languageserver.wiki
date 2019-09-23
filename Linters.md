@@ -258,21 +258,21 @@
 "stylelint": {
   "command": "./node_modules/.bin/stylelint",
   "rootPatterns": [".git"],
+  "isStdout": true,
+  "isStderr": false,
   "debounce": 100,
-  "args": ["-f", "compact"],
+  "args": ["--formatter",  "unix"],
   "offsetLine": 0,
   "offsetColumn": 0,
   "sourceName": "stylelint",
-  "isStderr": false,
-  "isStdout": true,
   "formatLines": 1,
   "formatPattern": [
-    "^[^:]+:\\D+(\\d+)\\D+(\\d+)\\W+(\\w+)\\s-\\s(.*)$",
+    "^[^:]+:(\\d+):(\\d+):\\s(.+)\\s\\[(\\w+)\\]$",
     {
       "line": 1,
       "column": 2,
-      "message": 4,
-      "security": 3
+      "message": 3,
+      "security": 4
     }
   ],
   "securities": {
