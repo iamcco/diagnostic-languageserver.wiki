@@ -362,8 +362,6 @@
 "textidote": {
   "command": "textidote",
   "debounce": 500,
-  "args": [ "run", "--out-format", "json", "%file" ],
-  "sourceName": "golangci-lint",
   "args": ["--check", "en_GB", "--output", "singleline"],
   "offsetLine": 0,
   "offsetColumn": 0,
