@@ -315,7 +315,6 @@
 
 ### [hadolint](https://github.com/hadolint/hadolint)
 
-
 ``` jsonc
 "hadolint": {
   "command": "hadolint",
@@ -341,6 +340,7 @@
 ```
 
 ### [golangci-lint](https://github.com/golangci/golangci-lint)
+
 ``` jsonc
 "golangci-lint": {
   "command": "golangci-lint",
@@ -358,6 +358,7 @@
 ```
 
 ### [textidote](https://github.com/sylvainhalle/textidote)
+
 ``` jsonc
 "textidote": {
   "command": "textidote",
@@ -377,5 +378,36 @@
       "message": 5
     }
   ],
+}
+```
+
+### [tidy](https://github.com/htacg/tidy-html5)
+
+``` jsonc
+"tidy": {
+  "command": "tidy",
+  "args": ["-e", "-q"],
+  "rootPatterns": [".git/"],
+  "isStderr": true,
+  "debounce": 100,
+  "offsetLine": 0,
+  "offsetColumn": 0,
+  "sourceName": "tidy",
+  "formatLines": 1,
+  "formatPattern": [
+    "^.*?(\\d+).*?(\\d+)\\s+-\\s+([^:]+):\\s+(.*)$",
+    {
+      "line": 1,
+      "column": 2,
+      "endLine": 1,
+      "endColumn": 2,
+      "message": [4],
+      "security": 3
+    }
+  ],
+  "securities": {
+    "Error": "error",
+    "Warning": "warning"
+  }
 }
 ```
