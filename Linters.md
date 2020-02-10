@@ -179,6 +179,38 @@
 }
 ```
 
+### [PHPStan](https://github.com/phpstan/phpstan)
+
+```jsonc
+"phpstan": {
+  "command": "./vendor/bin/phpstan",
+  "debounce": 100,
+  "rootPatterns": [ "composer.json", "composer.lock", "vendor", ".git" ],
+  "args": [ "analyze", "--error-format", "raw", "--no-progress", "%file" ],
+  "offsetLine": 0,
+  "offsetColumn": 0,
+  "sourceName": "phpstan",
+  "formatLines": 1,
+  "formatPattern": [
+    "^[^:]+:(\\d+):(.*)$",
+    {
+      "line": 1,
+      "message": 2
+    }
+  ]
+}
+```
+
+If you need to change the `--level` setting etc., put the phpstan.neon configuration file in the project
+
+**e.g. phpstan.neon**
+
+```
+parameters:
+  level: 5
+  # more config...
+```
+
 ### [mix credo](https://github.com/rrrene/credo)
 
 ```jsonc
