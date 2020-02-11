@@ -95,7 +95,7 @@
   "sourceName": "vint",
   "formatLines": 1,
   "formatPattern": [
-    "[^:]+:(\\d+):(\\d+):\\s*(.*$)",
+    "[^:]+:(\\d+):(\\d+):\\s*(.*)(\\r|\\n)*$",
     {
       "line": 1,
       "column": 2,
@@ -117,7 +117,7 @@
   "sourceName": "languagetool",
   "formatLines": 2,
   "formatPattern": [
-    "^\\d+?\\.\\)\\s+Line\\s+(\\d+),\\s+column\\s+(\\d+),\\s+([^\\n]+)\nMessage:\\s+(.*)$",
+    "^\\d+?\\.\\)\\s+Line\\s+(\\d+),\\s+column\\s+(\\d+),\\s+([^\\n]+)\nMessage:\\s+(.*)(\\r|\\n)*$",
     {
       "line": 1,
       "column": 2,
@@ -140,7 +140,7 @@
   "sourceName": "markdownlint",
   "formatLines": 1,
   "formatPattern": [
-    "^.*?:\\s+(\\d+):\\s+(.*)$",
+    "^.*?:\\s+(\\d+):\\s+(.*)(\\r|\\n)*$",
     {
       "line": 1,
       "column": -1,
@@ -163,7 +163,7 @@
     "sourceName": "phpcs",
     "formatLines": 1,
     "formatPattern": [
-      "^.*:(\\d+):(\\d+):\\s+(.*)\\s+-\\s+(.*)$",
+      "^.*:(\\d+):(\\d+):\\s+(.*)\\s+-\\s+(.*)(\\r|\\n)*$",
       {
         "line": 1,
         "column": 2,
@@ -192,7 +192,7 @@
   "sourceName": "phpstan",
   "formatLines": 1,
   "formatPattern": [
-    "^[^:]+:(\\d+):(.*)$",
+    "^[^:]+:(\\d+):(.*)(\\r|\\n)*$",
     {
       "line": 1,
       "message": 2
@@ -224,7 +224,7 @@ parameters:
   "sourceName": "mix_credo",
   "formatLines": 1,
   "formatPattern": [
-    "^[^ ]+?:([0-9]+)(:([0-9]+))?:\\s+([^ ]+):\\s+(.*)$",
+    "^[^ ]+?:([0-9]+)(:([0-9]+))?:\\s+([^ ]+):\\s+(.*)(\\r|\\n)*$",
     {
     "line": 1,
     "column": 3,
@@ -259,7 +259,7 @@ parameters:
   "sourceName": "mix_credo",
   "formatLines": 1,
   "formatPattern": [
-    "^([^ ]+)\\s+\\(([^)]+)\\)\\s+([^ ]+?):([0-9]+):\\s+(.*)$",
+    "^([^ ]+)\\s+\\(([^)]+)\\)\\s+([^ ]+?):([0-9]+):\\s+(.*)(\\r|\\n)*$",
     {
     "line": -1,
     "column": -1,
@@ -282,7 +282,7 @@ parameters:
   "isStderr": true,
   "debounce": 100,
   "formatPattern": [
-    "^(.+):: \\( *(\\d+), *(\\d+)\\): (.+)$",
+    "^(.+):: \\( *(\\d+), *(\\d+)\\): (.+)(\\r|\\n)*$",
     { "column": 3, "line": 2, "message": [4], "security": 1 }
   ],
   "securities": { "ERROR": "error", "WARN": "warning" },
@@ -335,7 +335,7 @@ parameters:
   "sourceName": "standard",
   "formatLines": 1,
   "formatPattern": [
-    "^\\s*<\\w+>:(\\d+):(\\d+):\\s+(.*)$",
+    "^\\s*<\\w+>:(\\d+):(\\d+):\\s+(.*)(\\r|\\n)*$",
     {
       "line": 1,
       "column": 2,
@@ -401,7 +401,7 @@ parameters:
   "sourceName": "textidote",
   "formatLines": 1,
   "formatPattern": [
-    "^[^ ]+?\\(L(\\d+)C(\\d+)-L(\\d+)C(\\d+)\\)[^:]*?:(.*)\".*\"$",
+    "^[^ ]+?\\(L(\\d+)C(\\d+)-L(\\d+)C(\\d+)\\)[^:]*?:(.*)\".*\"(\\r|\\n)*$",
     {
       "line": 1,
       "column": 2,
