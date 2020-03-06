@@ -443,3 +443,27 @@ parameters:
   }
 }
 ```
+
+### [hlint](https://github.com/ndmitchell/hlint)
+
+``` jsonc
+"hlint": {
+  "command": "hlint",
+  "debounce": 100,
+  "args": ["--json", "-"],
+  "sourceName": "hlint",
+  "parseJson": {
+    "line": "startLine",
+    "column": "startColumn",
+    "endLine": "endLine",
+    "endColumn": "endColumn",
+    "message": "${hint}",
+    "security": "severity"
+  },
+  "securities": {
+    "Error": "error",
+    "Warning": "warning",
+    "Suggestion": "info"
+  }
+}
+```
