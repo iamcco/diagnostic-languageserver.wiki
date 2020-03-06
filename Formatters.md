@@ -39,3 +39,12 @@
   "isStdout": true
 }
 ```
+
+### [brittany](https://hackage.haskell.org/package/brittany)
+
+``` jsonc
+"brittany": {
+  "command": "brittany,
+  "args": ["--write-mode=inplace"]
+}
+```
