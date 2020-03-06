@@ -40,7 +40,7 @@
 }
 ```
 
-### [brittany](https://hackage.haskell.org/package/brittany)
+### [brittany](https://github.com/lspitzner/brittany)
 
 ``` jsonc
 "brittany": {
