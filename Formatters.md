@@ -44,7 +44,7 @@
 
 ``` jsonc
 "brittany": {
-  "command": "brittany,
+  "command": "brittany",
   "args": ["--write-mode=inplace"]
 }
 ```
