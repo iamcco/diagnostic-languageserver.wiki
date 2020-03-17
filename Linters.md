@@ -211,6 +211,43 @@ parameters:
   # more config...
 ```
 
+### [Psalm](https://github.com/vimeo/psalm)
+
+```
+"psalm": {
+  "command": "./vendor/bin/psalm",
+  "debounce": 100,
+  "rootPatterns": ["composer.json", "composer.lock", "vendor", ".git"],
+  "args": ["--output-format=emacs", "--no-progress"],
+  "offsetLine": 0,
+  "offsetColumn": 0,
+  "sourceName": "psalm",
+  "formatLines": 1,
+  "formatPattern": [
+    "^[^:]+:(\\d):(\\d):(.*)\\s-\\s(.*)(\\r|\\n)*$",
+    {
+      "line": 1,
+      "column": 2,
+      "message": 4,
+      "security": 3
+    }
+  ],
+  "securities": {
+    "error": "error",
+    "warning": "warning"
+  },
+  "requiredFiles": ["psalm.xml"]
+}
+```
+
+`psalm.xml` configuration file is required to run psalm.
+
+Add a `psalm.xml` config:
+
+```
+./vendor/bin/psalm --init
+```
+
 ### [mix credo](https://github.com/rrrene/credo)
 
 ```jsonc
