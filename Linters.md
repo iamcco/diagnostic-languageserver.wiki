@@ -541,3 +541,23 @@ Add a `psalm.xml` config:
   "formatLines": 1
 }
 ```
+
+### [revive](https://revive.run)
+
+``` jsonc
+"revive": {
+    "command": "revive",
+    "rootPatterns": [ ".git", "go.mod" ],
+    "debounce": 100,
+    "args": [ "%file" ],
+    "sourceName": "revive",
+    "formatPattern": [
+      "^[^:]+:(\\d+):(\\d+):\\s+(.*)$",
+      {
+        "line": 1,
+        "column": 2,
+        "message": [3]
+      }
+    ]
+ }
+```
