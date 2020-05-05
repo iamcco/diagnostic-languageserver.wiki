@@ -561,3 +561,30 @@ Add a `psalm.xml` config:
     ]
  }
 ```
+
+### [mypy](https://github.com/python/mypy)
+
+``` jsonc
+"mypy": {
+  "sourceName": "mypy",
+  "command": "mypy",
+  "args": [
+    "--no-color-output",
+    "--no-error-summary",
+    "--show-column-numbers",
+    "%file"
+  ],
+  "formatPattern": [
+    "^.*:(\\d+?):(\\d+?): ([a-z]+?): (.*)$",
+    {
+      "line": 1,
+      "column": 2,
+      "security": 3,
+      "message": 4
+    }
+  ],
+  "securities": {
+    "error": "error"
+  }
+}
+```
