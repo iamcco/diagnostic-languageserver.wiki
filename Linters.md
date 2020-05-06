@@ -572,6 +572,7 @@ Add a `psalm.xml` config:
     "--no-color-output",
     "--no-error-summary",
     "--show-column-numbers",
+    "--follow-imports=silent",
     "%file"
   ],
   "formatPattern": [
