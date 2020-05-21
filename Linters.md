@@ -529,7 +529,7 @@ Add a `psalm.xml` config:
       "message": 4
     }
   ],
-  "rootPattern": [".git", "pyproject.toml", "setup.py"],
+  "rootPatterns": [".git", "pyproject.toml", "setup.py"],
   "securities": {
     "informational": "hint",
     "refactor": "info",
