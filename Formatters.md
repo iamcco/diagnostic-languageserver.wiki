@@ -48,3 +48,14 @@
   "args": ["--write-mode=inplace"]
 }
 ```
+
+### [lua-format](https://github.com/Koihik/vscode-lua-format/tree/master/bin)
+
+Binary download is recommended to install [lua-format](https://github.com/Koihik/vscode-lua-format/tree/master/bin).
+
+```
+"lua-format": {
+  "command": "lua-format",
+  "args": ["-i"]
+}
+```
