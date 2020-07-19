@@ -613,8 +613,7 @@ Add a `psalm.xml` config:
     }
   ],
   "securities": {
-    "0": "info",
-    "1": "warning",
+    "1": "info",
     "2": "warning",
     "3": "warning",
     "4": "error",
