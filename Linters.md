@@ -590,3 +590,35 @@ Add a `psalm.xml` config:
   }
 }
 ```
+
+### [cpplint](https://github.com/cpplint/cpplint)
+
+```jsonc
+"cpplint": {
+  "command": "cpplint",
+  "args": ["%file"],
+  "debounce": 100,
+  "isStderr": true,
+  "isStdout": false,
+  "sourceName": "cpplint",
+  "offsetLine": 0,
+  "offsetColumn": 0,
+  "formatPattern": [
+    "^[^:]+:(\\d+):(\\d+)?\\s+([^:]+?)\\s\\[(\\d)\\]$",
+    {
+      "line": 1,
+      "column": 2,
+      "message": 3,
+      "security": 4
+    }
+  ],
+  "securities": {
+    "0": "info",
+    "1": "warning",
+    "2": "warning",
+    "3": "warning",
+    "4": "error",
+    "5": "error"
+  }
+}
+```
