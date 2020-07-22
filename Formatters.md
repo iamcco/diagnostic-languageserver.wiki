@@ -59,3 +59,14 @@ Binary download is recommended to install [lua-format](https://github.com/Koihik
   "args": ["-i"]
 }
 ```
+
+
+### [terraform](https://www.terraform.io/)
+
+
+```
+"terraform": {
+  "command": "terraform",
+  "args": ["fmt", "-"]
+}
+```
