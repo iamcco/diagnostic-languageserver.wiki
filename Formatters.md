@@ -60,13 +60,21 @@ Binary download is recommended to install [lua-format](https://github.com/Koihik
 }
 ```
 
-
 ### [terraform](https://www.terraform.io/)
-
 
 ```
 "terraform": {
   "command": "terraform",
   "args": ["fmt", "-"]
+}
+```
+
+### [shfmt](https://github.com/mvdan/sh#shfmt)
+
+If any [EditorConfig](https://editorconfig.org/) files are found, they will be used to apply formatting options.
+
+```
+"shfmt": {
+  "command": "shfmt"
 }
 ```
