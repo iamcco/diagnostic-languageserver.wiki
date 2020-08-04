@@ -78,3 +78,12 @@ If any [EditorConfig](https://editorconfig.org/) files are found, they will be u
   "command": "shfmt"
 }
 ```
+
+### [purty](https://gitlab.com/joneshf/purty)
+
+``` jsonc
+"purty": {
+  "command": "purty",
+  "args": ["-"]
+}
+```
