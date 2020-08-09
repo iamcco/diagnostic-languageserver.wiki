@@ -87,3 +87,12 @@ If any [EditorConfig](https://editorconfig.org/) files are found, they will be u
   "args": ["-"]
 }
 ```
+
+### [blade-formatter](https://github.com/shufo/blade-formatter)
+
+```
+"blade-formatter": {
+  "command": "blade-formatter",
+  "args": ["--stdin"]
+}
+```
