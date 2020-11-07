@@ -96,3 +96,11 @@ If any [EditorConfig](https://editorconfig.org/) files are found, they will be u
   "args": ["--stdin"]
 }
 ```
+
+### [fish_indent](https://fishshell.com/docs/current/cmds/fish_indent.html)
+
+```
+"fish_indent": {
+  "command": "fish_indent"
+}
+```
