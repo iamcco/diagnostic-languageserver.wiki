@@ -104,3 +104,34 @@ If any [EditorConfig](https://editorconfig.org/) files are found, they will be u
   "command": "fish_indent"
 }
 ```
+
+### [prettier](https://github.com/prettier/prettier)
+
+```jsonc
+"prettier": {
+  "command": "prettier", // installed globally, or "./node_modules/.bin/prettier" for local install
+  "args": ["--stdin", "--stdin-filepath", "%filepath"],
+  "rootPatterns": [
+    ".prettierrc",
+    ".prettierrc.json",
+    ".prettierrc.toml",
+    ".prettierrc.json",
+    ".prettierrc.yml",
+    ".prettierrc.yaml",
+    ".prettierrc.json5",
+    ".prettierrc.js",
+    ".prettierrc.cjs",
+    "prettier.config.js",
+    "prettier.config.cjs"
+  ]
+}
+```
+
+### [prettier-standard](https://github.com/sheerun/prettier-standard)
+
+```jsonc
+"prettier_standard": {
+  "command": "prettier-standard", // installed globally, or "./node_modules/.bin/prettier-standard" for local install
+  "args": ["--stdin"]
+}
+```
