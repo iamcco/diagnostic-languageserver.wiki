@@ -643,3 +643,37 @@ Add a `psalm.xml` config:
     ]
   }
 ```
+
+### [xo](https://github.com/xojs/xo)
+
+``` jsonc
+"xo": {
+  "command": "xo",  // or use "./node_modules/.bin/xo" if installed in a project-level directory
+  "rootPatterns": [
+    "package.json",
+    ".git"
+  ],
+  "debounce": 100,
+  "args": [
+    "--reporter",
+    "json",
+    "--stdin",
+    "--stdin-filename",
+    "%filepath"
+  ],
+  "sourceName": "xo",
+  "parseJson": {
+    "errorsRoot": "[0].messages",
+    "line": "line",
+    "column": "column",
+    "endLine": "endLine",
+    "endColumn": "endColumn",
+    "message": "[xo] ${message} [${ruleId}]",
+    "security": "severity"
+  },
+  "securities": {
+    "2": "error",
+    "1": "warning"
+  }
+}
+```
