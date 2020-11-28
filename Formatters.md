@@ -135,3 +135,13 @@ If any [EditorConfig](https://editorconfig.org/) files are found, they will be u
   "args": ["--stdin"]
 }
 ```
+
+### [xo](https://github.com/xojs/xo)
+
+```jsonc
+"xo": {
+  "command": "xo", // installed globally, or "./node_modules/.bin/xo" for project local install
+  "args": ["--fix", "--stdin", "--stdin-filename", "%filepath"],
+  "rootPatterns": ["package.json"]
+}
+```
