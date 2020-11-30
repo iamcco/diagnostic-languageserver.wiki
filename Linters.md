@@ -430,17 +430,19 @@ Add a `psalm.xml` config:
 
 ### [textidote](https://github.com/sylvainhalle/textidote)
 
+> `"--type", "tex"` can be changed to `"--type", "md"` for Markdown
+
 ``` jsonc
 "textidote": {
   "command": "textidote",
   "debounce": 500,
-  "args": ["--check", "en_GB", "--output", "singleline"],
+  "args": ["--type", "tex", "--check", "en", "--output", "singleline", "--no-color"],
   "offsetLine": 0,
   "offsetColumn": 0,
   "sourceName": "textidote",
   "formatLines": 1,
   "formatPattern": [
-    "^[^ ]+?\\(L(\\d+)C(\\d+)-L(\\d+)C(\\d+)\\)[^:]*?:(.*)\".*\"(\\r|\\n)*$",
+    "\\(L(\\d+)C(\\d+)-L(\\d+)C(\\d+)\\):(.+)\".+\"$",
     {
       "line": 1,
       "column": 2,
