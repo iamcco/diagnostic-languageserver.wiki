@@ -136,6 +136,16 @@ If any [EditorConfig](https://editorconfig.org/) files are found, they will be u
 }
 ```
 
+### [prettier-eslint](https://github.com/prettier/prettier-eslint-cli)
+
+```jsonc
+"prettier_eslint": {
+  "command": "prettier-eslint", // installed globally, or "./node_modules/.bin/prettier-eslint" for local install
+  "args": ["--stdin"],
+  "rootPatterns": [".git"]
+}
+```
+
 ### [xo](https://github.com/xojs/xo)
 
 ```jsonc
