@@ -155,3 +155,39 @@ If any [EditorConfig](https://editorconfig.org/) files are found, they will be u
   "rootPatterns": ["package.json"]
 }
 ```
+
+### [black](https://github.com/psf/black)
+
+```jsonc
+"black": {
+  "command": "black",
+  "args": ["--quiet", "-"]
+}
+```
+
+### [autopep8](https://github.com/hhatto/autopep8)
+
+```jsonc
+"autopep8": {
+  "command": "autopep8",
+  "args": ["-"]
+}
+```
+
+### [yapf](https://github.com/google/yapf)
+
+```jsonc
+"yapf": {
+  "command": "yapf",
+  "args": ["--quiet"]
+}
+```
+
+### [isort](https://github.com/PyCQA/isort)
+
+```jsonc
+"isort": {
+  "command": "isort",
+  "args": ["--quiet", "-"]
+}
+```
