@@ -393,6 +393,7 @@ Add a `psalm.xml` config:
     "json",
     "-"
   ],
+  "rootPatterns": [".hadolint.yaml"],
   "parseJson": {
     "line": "line",
     "column": "column",
