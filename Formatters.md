@@ -110,7 +110,7 @@ If any [EditorConfig](https://editorconfig.org/) files are found, they will be u
 ```jsonc
 "prettier": {
   "command": "prettier", // installed globally, or "./node_modules/.bin/prettier" for local install
-  "args": ["--stdin", "--stdin-filepath", "%filepath"],
+  "args": ["--stdin-filepath", "%filepath"],
   "rootPatterns": [
     ".prettierrc",
     ".prettierrc.json",
