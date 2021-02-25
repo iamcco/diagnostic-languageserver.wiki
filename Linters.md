@@ -490,6 +490,33 @@ Add a `psalm.xml` config:
  }
 ```
 
+### [reek](https://github.com/troessner/reek)
+
+```jsonc
+"reek": {
+  "command": "bundle",
+  "sourceName": "reek",
+  "debounce": 100,
+  "args": [
+    "exec",
+    "reek",
+    "--format",
+    "json",
+    "--force-exclusion",
+    "--stdin-filename",
+    "%filepath"
+  ],
+  "parseJson": {
+    "line": "lines[0]",
+    "endLine": "lines[1]",
+    "message": "[${smell_type}] ${message}"
+  },
+  "securities": {
+    "undefined": "info"
+  }
+},
+```
+
 ### [shellcheck](https://github.com/koalaman/shellcheck)
 
 ``` jsonc
