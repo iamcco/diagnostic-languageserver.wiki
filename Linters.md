@@ -1,3 +1,34 @@
+### [cpplint](https://github.com/cpplint/cpplint)
+
+```jsonc
+"cpplint": {
+  "command": "cpplint",
+  "args": ["%file"],
+  "debounce": 100,
+  "isStderr": true,
+  "isStdout": false,
+  "sourceName": "cpplint",
+  "offsetLine": 0,
+  "offsetColumn": 0,
+  "formatPattern": [
+    "^[^:]+:(\\d+):(\\d+)?\\s+([^:]+?)\\s\\[(\\d)\\]$",
+    {
+      "line": 1,
+      "column": 2,
+      "message": 3,
+      "security": 4
+    }
+  ],
+  "securities": {
+    "1": "info",
+    "2": "warning",
+    "3": "warning",
+    "4": "error",
+    "5": "error"
+  }
+}
+```
+
 ### [eslint](https://github.com/eslint/eslint)
 
 ``` jsonc
@@ -31,26 +62,93 @@
 }
 ```
 
+### [fish -n](https://fishshell.com)
 
-### [shellcheck](https://github.com/koalaman/shellcheck)
+```jsonc
+  "fish": {
+    "command": "fish",
+    "args": ["-n", "%file"],
+    "isStdout": false,
+    "isStderr": true,
+    "sourceName": "fish",
+    "formatLines": 1,
+    "formatPattern": [
+      "^.*\\(line (\\d+)\\): (.*)$",
+      {
+        "line": 1,
+        "message": 2
+      }
+    ]
+  }
+```
+
+### [flake8](https://flake8.pycqa.org)
+
+```jsonc
+"flake8": {
+  "command": "flake8",
+  "debounce": 100,
+  "args": [ "--format=%(row)d,%(col)d,%(code).1s,%(code)s: %(text)s", "-" ],
+  "offsetLine": 0,
+  "offsetColumn": 0,
+  "sourceName": "flake8",
+  "formatLines": 1,
+  "formatPattern": [
+    "(\\d+),(\\d+),([A-Z]),(.*)(\\r|\\n)*$",
+    {
+      "line": 1,
+      "column": 2,
+      "security": 3,
+      "message": 4
+    }
+  ],
+  "securities": {
+    "W": "warning",
+    "E": "error",
+    "F": "error",
+    "C": "error",
+    "N": "error"
+  }
+}
+```
+
+### [golangci-lint](https://github.com/golangci/golangci-lint)
 
 ``` jsonc
-"shellcheck": {
-  "command": "shellcheck",
+"golangci-lint": {
+  "command": "golangci-lint",
+  "rootPatterns": [ ".git", "go.mod" ],
   "debounce": 100,
+  "args": [ "run", "--out-format", "json" ],
+  "sourceName": "golangci-lint",
+  "parseJson": {
+    "sourceName": "Pos.Filename",
+    "sourceNameFilter": true,
+    "errorsRoot": "Issues",
+    "line": "Pos.Line",
+    "column": "Pos.Column",
+    "message": "${Text} [${FromLinter}]",
+  }
+}
+```
+
+### [hadolint](https://github.com/hadolint/hadolint)
+
+``` jsonc
+"hadolint": {
+  "command": "hadolint",
+  "sourceName": "hadolint",
   "args": [
-    "--format",
+    "-f",
     "json",
     "-"
   ],
-  "sourceName": "shellcheck",
+  "rootPatterns": [".hadolint.yaml"],
   "parseJson": {
     "line": "line",
     "column": "column",
-    "endLine": "endLine",
-    "endColumn": "endColumn",
-    "message": "${message} [${code}]",
-    "security": "level"
+    "security": "level",
+    "message": "${message} [${code}]"
   },
   "securities": {
     "error": "error",
@@ -61,47 +159,27 @@
 }
 ```
 
-### [write-good](https://github.com/btford/write-good)
+### [hlint](https://github.com/ndmitchell/hlint)
 
 ``` jsonc
-"write-good": {
-  "command": "write-good",
+"hlint": {
+  "command": "hlint",
   "debounce": 100,
-  "args": [ "--text=%text" ],
-  "offsetLine": 0,
-  "offsetColumn": 1,
-  "sourceName": "write-good",
-  "formatLines": 1,
-  "formatPattern": [
-    "(.*)\\s+on\\s+line\\s+(\\d+)\\s+at\\s+column\\s+(\\d+)\\s*$",
-    {
-      "line": 2,
-      "column": 3,
-      "message": 1
-    }
-  ]
-}
-```
-
-### [vint](https://github.com/Kuniwak/vint)
-
-``` jsonc
-"vint": {
-  "command": "vint",
-  "debounce": 100,
-  "args": [ "--enable-neovim", "-"],
-  "offsetLine": 0,
-  "offsetColumn": 0,
-  "sourceName": "vint",
-  "formatLines": 1,
-  "formatPattern": [
-    "[^:]+:(\\d+):(\\d+):\\s*(.*)(\\r|\\n)*$",
-    {
-      "line": 1,
-      "column": 2,
-      "message": 3
-    }
-  ]
+  "args": ["--json", "-"],
+  "sourceName": "hlint",
+  "parseJson": {
+    "line": "startLine",
+    "column": "startColumn",
+    "endLine": "endLine",
+    "endColumn": "endColumn",
+    "message": "${hint}",
+    "security": "severity"
+  },
+  "securities": {
+    "Error": "error",
+    "Warning": "warning",
+    "Suggestion": "info"
+  }
 }
 ```
 
@@ -127,6 +205,23 @@
 }
 ```
 
+### [lslint](https://github.com/Makopo/lslint)
+
+```jsonc
+"lslint": {
+  "command": "lslint",
+  "isStdout": false,
+  "isStderr": true,
+  "debounce": 100,
+  "formatPattern": [
+    "^(.+):: \\( *(\\d+), *(\\d+)\\): (.+)(\\r|\\n)*$",
+    { "column": 3, "line": 2, "message": [4], "security": 1 }
+  ],
+  "securities": { "ERROR": "error", "WARN": "warning" },
+  "sourceName": "lslint"
+}
+```
+
 ### [markdownlint](https://github.com/igorshubovych/markdownlint-cli)
 
 ```jsonc
@@ -147,6 +242,95 @@
       "message": [4]
     }
   ]
+}
+```
+
+### [mix credo](https://github.com/rrrene/credo)
+
+```jsonc
+"mix_credo": {
+  "command": "mix",
+  "debounce": 100,
+  "rootPatterns": ["mix.exs"],
+  "args": ["credo", "suggest", "--format", "flycheck", "--read-from-stdin"],
+  "offsetLine": 0,
+  "offsetColumn": 0,
+  "sourceName": "mix_credo",
+  "formatLines": 1,
+  "formatPattern": [
+    "^[^ ]+?:([0-9]+)(:([0-9]+))?:\\s+([^ ]+):\\s+(.*)(\\r|\\n)*$",
+    {
+    "line": 1,
+    "column": 3,
+    "message": 5,
+    "security": 4
+    }
+  ],
+  "securities": {
+    "F": "warning",
+    "C": "warning",
+    "D": "info",
+    "R": "info"
+  }
+}
+```
+
+### [mix credo](https://github.com/rrrene/credo)
+
+> compile error.
+> this only works when file on save.
+> you can use both `['mix_credo', 'mix_credo_compile']` for filetype.
+
+``` jsonc
+"mix_credo_compile": {
+  "command": "mix",
+  "debounce": 100,
+  "rootPatterns": ["mix.exs"],
+  "args": ["credo", "suggest", "--format", "flycheck", "--read-from-stdin"],
+  "offsetLine": -1,
+  "offsetColumn": 0,
+  "sourceName": "mix_credo",
+  "formatLines": 1,
+  "formatPattern": [
+    "^([^ ]+)\\s+\\(([^)]+)\\)\\s+([^ ]+?):([0-9]+):\\s+(.*)(\\r|\\n)*$",
+    {
+    "line": -1,
+    "column": -1,
+    "message": ["[", 2, "]: ", 3, ": ", 5],
+    "security": 1
+    }
+  ],
+  "securities": {
+    "**": "error"
+  }
+}
+```
+
+### [mypy](https://github.com/python/mypy)
+
+``` jsonc
+"mypy": {
+  "sourceName": "mypy",
+  "command": "mypy",
+  "args": [
+    "--no-color-output",
+    "--no-error-summary",
+    "--show-column-numbers",
+    "--follow-imports=silent",
+    "%file"
+  ],
+  "formatPattern": [
+    "^.*:(\\d+?):(\\d+?): ([a-z]+?): (.*)$",
+    {
+      "line": 1,
+      "column": 2,
+      "security": 3,
+      "message": 4
+    }
+  ],
+  "securities": {
+    "error": "error"
+  }
 }
 ```
 
@@ -248,111 +432,89 @@ Add a `psalm.xml` config:
 ./vendor/bin/psalm --init
 ```
 
-### [mix credo](https://github.com/rrrene/credo)
-
-```jsonc
-"mix_credo": {
-  "command": "mix",
-  "debounce": 100,
-  "rootPatterns": ["mix.exs"],
-  "args": ["credo", "suggest", "--format", "flycheck", "--read-from-stdin"],
-  "offsetLine": 0,
-  "offsetColumn": 0,
-  "sourceName": "mix_credo",
-  "formatLines": 1,
-  "formatPattern": [
-    "^[^ ]+?:([0-9]+)(:([0-9]+))?:\\s+([^ ]+):\\s+(.*)(\\r|\\n)*$",
-    {
-    "line": 1,
-    "column": 3,
-    "message": 5,
-    "security": 4
-    }
-  ],
-  "securities": {
-    "F": "warning",
-    "C": "warning",
-    "D": "info",
-    "R": "info"
-  }
-}
-```
-
-
-### [mix credo](https://github.com/rrrene/credo)
-
-> compile error.
-> this only works when file on save.
-> you can use both `['mix_credo', 'mix_credo_compile']` for filetype.
+### [pylint](https://github.com/PyCQA/pylint)
 
 ``` jsonc
-"mix_credo_compile": {
-  "command": "mix",
-  "debounce": 100,
-  "rootPatterns": ["mix.exs"],
-  "args": ["credo", "suggest", "--format", "flycheck", "--read-from-stdin"],
-  "offsetLine": -1,
-  "offsetColumn": 0,
-  "sourceName": "mix_credo",
-  "formatLines": 1,
+"pylint": {
+  "sourceName": "pylint",
+  "command": "pylint",
+  "args": [
+    "--output-format",
+    "text",
+    "--score",
+    "no",
+    "--msg-template",
+    "'{line}:{column}:{category}:{msg} ({msg_id}:{symbol})'",
+    "%file"
+  ],
   "formatPattern": [
-    "^([^ ]+)\\s+\\(([^)]+)\\)\\s+([^ ]+?):([0-9]+):\\s+(.*)(\\r|\\n)*$",
+    "^(\\d+?):(\\d+?):([a-z]+?):(.*)$",
     {
-    "line": -1,
-    "column": -1,
-    "message": ["[", 2, "]: ", 3, ": ", 5],
-    "security": 1
+      "line": 1,
+      "column": 2,
+      "security": 3,
+      "message": 4
     }
   ],
+  "rootPatterns": [".git", "pyproject.toml", "setup.py"],
   "securities": {
-    "**": "error"
-  }
+    "informational": "hint",
+    "refactor": "info",
+    "convention": "info",
+    "warning": "warning",
+    "error": "error",
+    "fatal": "error"
+  },
+  "offsetColumn": 1,
+  "formatLines": 1
 }
 ```
 
-### [lslint](https://github.com/Makopo/lslint)
-
-```jsonc
-"lslint": {
-  "command": "lslint",
-  "isStdout": false,
-  "isStderr": true,
-  "debounce": 100,
-  "formatPattern": [
-    "^(.+):: \\( *(\\d+), *(\\d+)\\): (.+)(\\r|\\n)*$",
-    { "column": 3, "line": 2, "message": [4], "security": 1 }
-  ],
-  "securities": { "ERROR": "error", "WARN": "warning" },
-  "sourceName": "lslint"
-}
-```
-
-### [stylelint](https://github.com/stylelint/stylelint)
+### [revive](https://revive.run)
 
 ``` jsonc
-"stylelint": {
-  "command": "./node_modules/.bin/stylelint",
-  "rootPatterns": [
-    ".git"
-  ],
+"revive": {
+    "command": "revive",
+    "rootPatterns": [ ".git", "go.mod" ],
+    "debounce": 100,
+    "args": [ "%file" ],
+    "sourceName": "revive",
+    "formatPattern": [
+      "^[^:]+:(\\d+):(\\d+):\\s+(.*)$",
+      {
+        "line": 1,
+        "column": 2,
+        "message": [3]
+      }
+    ]
+ }
+```
+
+### [shellcheck](https://github.com/koalaman/shellcheck)
+
+``` jsonc
+"shellcheck": {
+  "command": "shellcheck",
   "debounce": 100,
   "args": [
-    "--formatter",
+    "--format",
     "json",
-    "--stdin-filename",
-    "%filepath"
+    "-"
   ],
-  "sourceName": "stylelint",
+  "sourceName": "shellcheck",
   "parseJson": {
-    "errorsRoot": "[0].warnings",
     "line": "line",
     "column": "column",
-    "message": "${text}",
-    "security": "severity"
+    "endLine": "endLine",
+    "endColumn": "endColumn",
+    "message": "${message} [${code}]",
+    "security": "level"
   },
   "securities": {
     "error": "error",
-    "warning": "warning"
+    "warning": "warning",
+    "info": "info",
+    "style": "hint"
   }
 }
 ```
@@ -382,49 +544,32 @@ Add a `psalm.xml` config:
 }
 ```
 
-### [hadolint](https://github.com/hadolint/hadolint)
+### [stylelint](https://github.com/stylelint/stylelint)
 
 ``` jsonc
-"hadolint": {
-  "command": "hadolint",
-  "sourceName": "hadolint",
-  "args": [
-    "-f",
-    "json",
-    "-"
+"stylelint": {
+  "command": "./node_modules/.bin/stylelint",
+  "rootPatterns": [
+    ".git"
   ],
-  "rootPatterns": [".hadolint.yaml"],
+  "debounce": 100,
+  "args": [
+    "--formatter",
+    "json",
+    "--stdin-filename",
+    "%filepath"
+  ],
+  "sourceName": "stylelint",
   "parseJson": {
+    "errorsRoot": "[0].warnings",
     "line": "line",
     "column": "column",
-    "security": "level",
-    "message": "${message} [${code}]"
+    "message": "${text}",
+    "security": "severity"
   },
   "securities": {
     "error": "error",
-    "warning": "warning",
-    "info": "info",
-    "style": "hint"
-  }
-}
-```
-
-### [golangci-lint](https://github.com/golangci/golangci-lint)
-
-``` jsonc
-"golangci-lint": {
-  "command": "golangci-lint",
-  "rootPatterns": [ ".git", "go.mod" ],
-  "debounce": 100,
-  "args": [ "run", "--out-format", "json" ],
-  "sourceName": "golangci-lint",
-  "parseJson": {
-    "sourceName": "Pos.Filename",
-    "sourceNameFilter": true,
-    "errorsRoot": "Issues",
-    "line": "Pos.Line",
-    "column": "Pos.Column",
-    "message": "${Text} [${FromLinter}]",
+    "warning": "warning"
   }
 }
 ```
@@ -486,165 +631,48 @@ Add a `psalm.xml` config:
 }
 ```
 
-### [hlint](https://github.com/ndmitchell/hlint)
+### [vint](https://github.com/Kuniwak/vint)
 
 ``` jsonc
-"hlint": {
-  "command": "hlint",
+"vint": {
+  "command": "vint",
   "debounce": 100,
-  "args": ["--json", "-"],
-  "sourceName": "hlint",
-  "parseJson": {
-    "line": "startLine",
-    "column": "startColumn",
-    "endLine": "endLine",
-    "endColumn": "endColumn",
-    "message": "${hint}",
-    "security": "severity"
-  },
-  "securities": {
-    "Error": "error",
-    "Warning": "warning",
-    "Suggestion": "info"
-  }
-}
-```
-
-### [pylint](https://github.com/PyCQA/pylint)
-
-``` jsonc
-"pylint": {
-  "sourceName": "pylint",
-  "command": "pylint",
-  "args": [
-    "--output-format",
-    "text",
-    "--score",
-    "no",
-    "--msg-template",
-    "'{line}:{column}:{category}:{msg} ({msg_id}:{symbol})'",
-    "%file"
-  ],
-  "formatPattern": [
-    "^(\\d+?):(\\d+?):([a-z]+?):(.*)$",
-    {
-      "line": 1,
-      "column": 2,
-      "security": 3,
-      "message": 4
-    }
-  ],
-  "rootPatterns": [".git", "pyproject.toml", "setup.py"],
-  "securities": {
-    "informational": "hint",
-    "refactor": "info",
-    "convention": "info",
-    "warning": "warning",
-    "error": "error",
-    "fatal": "error"
-  },
-  "offsetColumn": 1,
-  "formatLines": 1
-}
-```
-
-### [revive](https://revive.run)
-
-``` jsonc
-"revive": {
-    "command": "revive",
-    "rootPatterns": [ ".git", "go.mod" ],
-    "debounce": 100,
-    "args": [ "%file" ],
-    "sourceName": "revive",
-    "formatPattern": [
-      "^[^:]+:(\\d+):(\\d+):\\s+(.*)$",
-      {
-        "line": 1,
-        "column": 2,
-        "message": [3]
-      }
-    ]
- }
-```
-
-### [mypy](https://github.com/python/mypy)
-
-``` jsonc
-"mypy": {
-  "sourceName": "mypy",
-  "command": "mypy",
-  "args": [
-    "--no-color-output",
-    "--no-error-summary",
-    "--show-column-numbers",
-    "--follow-imports=silent",
-    "%file"
-  ],
-  "formatPattern": [
-    "^.*:(\\d+?):(\\d+?): ([a-z]+?): (.*)$",
-    {
-      "line": 1,
-      "column": 2,
-      "security": 3,
-      "message": 4
-    }
-  ],
-  "securities": {
-    "error": "error"
-  }
-}
-```
-
-### [cpplint](https://github.com/cpplint/cpplint)
-
-```jsonc
-"cpplint": {
-  "command": "cpplint",
-  "args": ["%file"],
-  "debounce": 100,
-  "isStderr": true,
-  "isStdout": false,
-  "sourceName": "cpplint",
+  "args": [ "--enable-neovim", "-"],
   "offsetLine": 0,
   "offsetColumn": 0,
+  "sourceName": "vint",
+  "formatLines": 1,
   "formatPattern": [
-    "^[^:]+:(\\d+):(\\d+)?\\s+([^:]+?)\\s\\[(\\d)\\]$",
+    "[^:]+:(\\d+):(\\d+):\\s*(.*)(\\r|\\n)*$",
     {
       "line": 1,
       "column": 2,
-      "message": 3,
-      "security": 4
+      "message": 3
     }
-  ],
-  "securities": {
-    "1": "info",
-    "2": "warning",
-    "3": "warning",
-    "4": "error",
-    "5": "error"
-  }
+  ]
 }
 ```
 
-### [fish -n](https://fishshell.com)
+### [write-good](https://github.com/btford/write-good)
 
-```jsonc
-  "fish": {
-    "command": "fish",
-    "args": ["-n", "%file"],
-    "isStdout": false,
-    "isStderr": true,
-    "sourceName": "fish",
-    "formatLines": 1,
-    "formatPattern": [
-      "^.*\\(line (\\d+)\\): (.*)$",
-      {
-        "line": 1,
-        "message": 2
-      }
-    ]
-  }
+``` jsonc
+"write-good": {
+  "command": "write-good",
+  "debounce": 100,
+  "args": [ "--text=%text" ],
+  "offsetLine": 0,
+  "offsetColumn": 1,
+  "sourceName": "write-good",
+  "formatLines": 1,
+  "formatPattern": [
+    "(.*)\\s+on\\s+line\\s+(\\d+)\\s+at\\s+column\\s+(\\d+)\\s*$",
+    {
+      "line": 2,
+      "column": 3,
+      "message": 1
+    }
+  ]
+}
 ```
 
 ### [xo](https://github.com/xojs/xo)
@@ -677,36 +705,6 @@ Add a `psalm.xml` config:
   "securities": {
     "2": "error",
     "1": "warning"
-  }
-}
-```
-
-### [flake8](https://flake8.pycqa.org)
-
-```jsonc
-"flake8": {
-  "command": "flake8",
-  "debounce": 100,
-  "args": [ "--format=%(row)d,%(col)d,%(code).1s,%(code)s: %(text)s", "-" ],
-  "offsetLine": 0,
-  "offsetColumn": 0,
-  "sourceName": "flake8",
-  "formatLines": 1,
-  "formatPattern": [
-    "(\\d+),(\\d+),([A-Z]),(.*)(\\r|\\n)*$",
-    {
-      "line": 1,
-      "column": 2,
-      "security": 3,
-      "message": 4
-    }
-  ],
-  "securities": {
-    "W": "warning",
-    "E": "error",
-    "F": "error",
-    "C": "error",
-    "N": "error"
   }
 }
 ```
