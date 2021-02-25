@@ -470,26 +470,6 @@ Add a `psalm.xml` config:
 }
 ```
 
-### [revive](https://revive.run)
-
-``` jsonc
-"revive": {
-    "command": "revive",
-    "rootPatterns": [ ".git", "go.mod" ],
-    "debounce": 100,
-    "args": [ "%file" ],
-    "sourceName": "revive",
-    "formatPattern": [
-      "^[^:]+:(\\d+):(\\d+):\\s+(.*)$",
-      {
-        "line": 1,
-        "column": 2,
-        "message": [3]
-      }
-    ]
- }
-```
-
 ### [reek](https://github.com/troessner/reek)
 
 ```jsonc
@@ -515,6 +495,26 @@ Add a `psalm.xml` config:
     "undefined": "info"
   }
 },
+```
+
+### [revive](https://revive.run)
+
+``` jsonc
+"revive": {
+    "command": "revive",
+    "rootPatterns": [ ".git", "go.mod" ],
+    "debounce": 100,
+    "args": [ "%file" ],
+    "sourceName": "revive",
+    "formatPattern": [
+      "^[^:]+:(\\d+):(\\d+):\\s+(.*)$",
+      {
+        "line": 1,
+        "column": 2,
+        "message": [3]
+      }
+    ]
+ }
 ```
 
 ### [shellcheck](https://github.com/koalaman/shellcheck)
