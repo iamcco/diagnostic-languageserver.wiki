@@ -774,3 +774,23 @@ Add a `psalm.xml` config:
   }
 }
 ```
+
+### [zsh -n](https://www.zsh.org/)
+
+```jsonc
+  "zsh": {
+    "command": "zsh",
+    "args": ["-n", "%file"],
+    "isStdout": false,
+    "isStderr": true,
+    "sourceName": "zsh",
+    "formatLines": 1,
+    "formatPattern": [
+      "^[^:]+:(\\d+):\\s+(.*)$",
+      {
+        "line": 1,
+        "message": 2
+      }
+    ]
+  }
+```
