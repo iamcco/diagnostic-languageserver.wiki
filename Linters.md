@@ -584,7 +584,31 @@ Add a `psalm.xml` config:
   }
 }
 ```
+### [slim-lint](https://github.com/sds/slim-lint)
 
+``` jsonc
+"slim-lint": {
+  "command": "bundle",
+  "sourceName": "slim-lint",
+  "debounce": 100,
+  "args": [
+    "exec",
+    "slim-lint",
+    "--reporter", "json",
+    "--stdin-file-path", "%filepath"
+  ],
+  "parseJson": {
+    "errorsRoot": "files[0].offenses",
+    "line": "location.line",
+    "message": "${message}",
+    "security": "severity"
+  },
+  "securities": {
+    "error": "error",
+    "warning": "warning"
+  }
+}
+```
 ### [standard](https://github.com/standard/standard)
 
 ``` jsonc
