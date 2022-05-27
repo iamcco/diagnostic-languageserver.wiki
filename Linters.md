@@ -721,6 +721,31 @@ Add a `psalm.xml` config:
 }
 ```
 
+### [vale](https://github.com/errata-ai/vale)
+
+``` jsonc
+"vale": {
+  "command": "vale",
+  "debounce": 100,
+  "args": ["--no-exit", "--output", "JSON", "--ext", ".md"],
+  "sourceName": "vale",
+  "parseJson": {
+    "errorsRoot": "stdin.md",
+    "line": "Line",
+    "column": "Span[0]",
+    "endLine": "Line",
+    "endColumn": "Span[1]",
+    "message": "${Message}\n${Link}",
+    "security": "Severity"
+  },
+  "securities": {
+    "error": "error",
+    "warning": "warning",
+    "info": "suggestion"
+  }
+}
+```
+
 ### [vint](https://github.com/Kuniwak/vint)
 
 ``` jsonc
