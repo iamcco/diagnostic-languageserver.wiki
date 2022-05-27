@@ -741,7 +741,7 @@ Add a `psalm.xml` config:
   "securities": {
     "error": "error",
     "warning": "warning",
-    "info": "suggestion"
+    "suggestion": "info"
   }
 }
 ```
