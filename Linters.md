@@ -45,7 +45,7 @@ Only tested with globally installed elm-review and native nvim lsp.
   "sourceName": "elm-review",
   "formatLines": 3,
   "formatPattern": [
-    "^─*\\s?.*:(\\d+):(\\d+)\n\n([^\\n]+)",
+    "^.*:(\\d+):(\\d+)\n\n([^\\n]+)",
     {
       "line": 1,
       "column": 2,
