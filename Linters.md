@@ -34,7 +34,7 @@
 
 ### [elm-review](https://package.elm-lang.org/packages/jfmengels/elm-review/latest/)
 
-Only tested with global install and native nvim lsp.
+Only tested with globally installed elm-review and native nvim lsp.
 
 ``` jsonc
 "elm-review": {
