@@ -32,6 +32,29 @@
 }
 ```
 
+### [elm-review](https://package.elm-lang.org/packages/jfmengels/elm-review/latest/)
+
+Only tested with global install and native nvim lsp.
+
+``` jsonc
+"elm-review": {
+  "command": "elm-review",
+  "rootPatterns": [".git", "elm-stuff"],
+  "debounce": 100,
+  "args": {},
+  "sourceName": "elm-review",
+  "formatLines": 3,
+  "formatPattern": [
+    "^─*\\s?.*:(\\d+):(\\d+)\n\n([^\\n]+)",
+    {
+      "line": 1,
+      "column": 2,
+      "message": 3
+    }
+  ]
+}
+```
+
 ### [eslint](https://github.com/eslint/eslint)
 
 ``` jsonc
