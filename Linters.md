@@ -41,7 +41,7 @@ Only tested with globally installed elm-review and native nvim lsp.
   "command": "elm-review",
   "rootPatterns": [".git", "elm-stuff"],
   "debounce": 100,
-  "args": {},
+  "args": ["%filepath"],
   "sourceName": "elm-review",
   "formatLines": 3,
   "formatPattern": [
