@@ -45,7 +45,7 @@ Only tested with globally installed elm-review and native nvim lsp.
   "sourceName": "elm-review",
   "formatLines": 3,
   "formatPattern": [
-    "^[-\\s]+(?:ELM-REVIEW ERROR)?[-\\s]+([^:]+):(\\d+):(\\d+)\n\n([^\\n]+)$",
+    "^[-─\\s]+(?:ELM-REVIEW ERROR)?[-─\\s]+([^:]+):(\\d+):(\\d+)\n\n([^\\n]+)$",
     {
       "sourceName": 1,
       "sourceNameFilter": true,
