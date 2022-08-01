@@ -41,15 +41,17 @@ Only tested with globally installed elm-review and native nvim lsp.
   "command": "elm-review",
   "rootPatterns": [".git", "elm-stuff"],
   "debounce": 100,
-  "args": ["%filepath"],
+  "args": [],
   "sourceName": "elm-review",
   "formatLines": 3,
   "formatPattern": [
-    "^[^:]+:(\\d+):(\\d+)\n\n([^\\n]+)$",
+    "^[-\\s]+(?:ELM-REVIEW ERROR)?[-\\s]+([^:]+):(\\d+):(\\d+)\n\n([^\\n]+)$",
     {
-      "line": 1,
-      "column": 2,
-      "message": 3
+      "sourceName": 1,
+      "sourceNameFilter": true,
+      "line": 2,
+      "column": 3,
+      "message": 4
     }
   ]
 }
