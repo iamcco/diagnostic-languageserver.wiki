@@ -1,5 +1,7 @@
 > You may also want to check file https://github.com/iamcco/coc-diagnostic/blob/master/src/config.ts for more linter config.
 
+> Don't forget to map the linter to a filetype, as described [here](../../#config--document).
+
 
 ### [cpplint](https://github.com/cpplint/cpplint)
 
