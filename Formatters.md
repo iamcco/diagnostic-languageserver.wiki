@@ -191,3 +191,25 @@ If any [EditorConfig](https://editorconfig.org/) files are found, they will be u
   "args": ["--quiet", "-"]
 }
 ```
+
+### [ruff](https://docs.astral.sh/ruff/formatter/)
+
+Ruff's standard formatter can be used as a drop-in replacement to black.
+
+```jsonc
+"ruff_fmt": {
+  "command": "ruff",
+  "args": [ "format", "--quiet", "-" ],
+  "rootPatterns": [ "pyproject.toml", "ruff.toml" ]
+}
+```
+
+To fix import sorts, invoke ruff's linter with the `--fix` option and the import rule selected.
+
+```jsonc
+"ruff_isort": {
+  "command": "ruff",
+  "args": [ "check", "--select", "I", "--fix", "--quiet", "-" ],
+  "rootPatterns": [ "pyproject.toml", "ruff.toml" ]
+}
+```
